@@ -88,7 +88,7 @@ const basePrimitiveComponentConfig: BaseComponentConfig = {
 }
 
 export abstract class PrimitiveComponent<
-  ZodProps extends ZodType = any,
+  ZodProps extends ZodType<any, any> = any,
 > extends Renderable {
   parent: PrimitiveComponent | null = null
   protected _childrenVersion = 0

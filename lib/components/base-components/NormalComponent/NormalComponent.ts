@@ -147,7 +147,7 @@ export type PortMap<T extends string> = {
  */
 
 export class NormalComponent<
-    ZodProps extends z.ZodType = any,
+    ZodProps extends z.ZodType<any, any> = any,
     PortNames extends string = never,
   >
   extends PrimitiveComponent<ZodProps>
