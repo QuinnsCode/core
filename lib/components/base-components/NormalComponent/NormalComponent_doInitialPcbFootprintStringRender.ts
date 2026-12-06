@@ -29,7 +29,7 @@ type FootprintLibraryResolver = (
   footprintName: string,
 ) => Promise<FootprintLibraryResult | AnyCircuitElement[]>
 
-const supplierNames = supplierProps.shape.supplierPartNumbers.unwrap().keySchema
+const supplierNames = supplierProps.shape.supplierPartNumbers.unwrap().keyType
   .options satisfies SupplierName[]
 
 const shouldAddOutsideFootprintWrapper = (component: PrimitiveComponent) =>

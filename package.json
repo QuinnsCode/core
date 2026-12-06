@@ -61,7 +61,7 @@
     "@tscircuit/matchpack": "^0.0.100",
     "@tscircuit/math-utils": "0.0.39",
     "@tscircuit/miniflex": "^0.0.4",
-    "@tscircuit/modelprinter": "^0.0.37",
+    "@tscircuit/modelprinter": "github:QuinnsCode/modelprinter#zod-v4-dist",
     "@tscircuit/ngspice-spice-engine": "^0.0.30",
     "@tscircuit/props": "github:QuinnsCode/props#zod-v4-dist",
     "@tscircuit/schematic-match-adapt": "^0.0.18",
@@ -176,7 +176,8 @@
     "@tscircuit/cableprinter": "^0.0.6",
     "circuit-json": "github:QuinnsCode/circuit-json#zod-v4-dist",
     "@tscircuit/circuit-json-util": "github:QuinnsCode/circuit-json-util#zod-v4-dist",
-    "@tscircuit/footprinter": "github:QuinnsCode/footprinter#zod-v4-dist"
+    "@tscircuit/footprinter": "github:QuinnsCode/footprinter#zod-v4-dist",
+    "@tscircuit/modelprinter": "github:QuinnsCode/modelprinter#zod-v4-dist"
   },
   "browser": {
     "@resvg/resvg-js": false

@@ -40,7 +40,7 @@ export const NormalComponent_fetchDatasheetForValidation = (
   if (
     supplierProps.shape.supplierPartNumbers
       .unwrap()
-      .keySchema.options.some(
+      .keyType.options.some(
         (supplierName) =>
           typeof component.root?.platform?.footprintLibraryMap?.[
             supplierName

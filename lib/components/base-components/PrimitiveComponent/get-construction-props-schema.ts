@@ -1,4 +1,4 @@
-import type { z } from "zod"
+import { z } from "zod"
 
 const constructionSchemas = new WeakMap<z.ZodType, z.ZodType>()
 
@@ -6,9 +6,10 @@ const constructionSchemas = new WeakMap<z.ZodType, z.ZodType>()
 export const getConstructionPropsSchema = (schema: z.ZodType): z.ZodType => {
   let constructionSchema = constructionSchemas.get(schema)
   if (!constructionSchema) {
+    // Zod 4's partial() throws on a key the shape lacks; zod 3 ignored it.
     constructionSchema =
-      "partial" in schema
-        ? (schema as z.ZodObject<any, any, any>).partial({ name: true })
+      schema instanceof z.ZodObject && "name" in schema.shape
+        ? schema.partial({ name: true })
         : schema
     constructionSchemas.set(schema, constructionSchema)
   }
