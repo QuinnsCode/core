@@ -218,7 +218,10 @@ export abstract class PrimitiveComponent<
     this.props = props ?? ({} as z.input<ZodProps>)
     this.externallyAddedAliases = []
     const zodProps = getConstructionPropsSchema(this.config.zodProps)
-    const parsePropsResult = zodProps.safeParse(props ?? {})
+    // Zod 3 called a missing prop "Required"; keep that wording in errors.
+    const parsePropsResult = zodProps.safeParse(props ?? {}, {
+      error: (issue) => (issue.input === undefined ? "Required" : undefined),
+    })
     if (parsePropsResult.success) {
       this._parsedProps = parsePropsResult.data as z.infer<ZodProps>
     } else {
