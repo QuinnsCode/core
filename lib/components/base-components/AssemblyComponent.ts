@@ -9,7 +9,6 @@ type CadAssemblyBomItemId = CadAssemblyBomItem["cad_assembly_bom_item_id"]
 export abstract class AssemblyComponent<
   ZodProps extends z.ZodType<
     AssemblyBomProps & { displayName?: string },
-    z.ZodTypeDef,
     unknown
   >,
 > extends PrimitiveComponent<ZodProps> {

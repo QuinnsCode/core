@@ -12,7 +12,7 @@ const availabilityChecks = new WeakMap<
   { key: string; partsEngine?: PartsEngine }
 >()
 const supplierNames =
-  supplierProps.shape.supplierPartNumbers.unwrap().keySchema.options
+  supplierProps.shape.supplierPartNumbers.unwrap().keyType.options
 
 export function NormalComponent_doInitialComponentAvailabilityWarning(
   component: NormalComponent,

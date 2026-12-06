@@ -5,7 +5,7 @@ import { PrimitiveComponent } from "../base-components/PrimitiveComponent"
 type SimulationExperimentId = SimulationExperiment["simulation_experiment_id"]
 
 export abstract class AnalogAnalysisSimulation<
-  PropsSchema extends ZodType,
+  PropsSchema extends ZodType<any, any>,
 > extends PrimitiveComponent<PropsSchema> {
   simulation_experiment_id: SimulationExperimentId | null = null
 

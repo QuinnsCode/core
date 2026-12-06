@@ -3,7 +3,7 @@ import { PrimitiveComponent } from "./PrimitiveComponent"
 
 /** System annotations have no electrical, schematic, or PCB geometry. */
 export abstract class SystemBlockPrimitive<
-  Props extends z.ZodType,
+  Props extends z.ZodType<any, any>,
 > extends PrimitiveComponent<Props> {
   override doInitialAssignNameToUnnamedComponents() {}
 
