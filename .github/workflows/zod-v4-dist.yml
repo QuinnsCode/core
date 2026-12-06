@@ -1,0 +1,28 @@
+# Fork only: build this branch and push the installable package (package.json + dist)
+# to the zod-v4-dist branch, so other forks install it from GitHub without npm.
+name: zod-v4 dist
+on:
+  push:
+    branches: [zod-v4]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dist:
+    if: github.repository_owner == 'QuinnsCode'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun run build
+      - name: Push package to zod-v4-dist
+        run: |
+          mkdir -p /tmp/pkg && cp -r dist package.json README.md LICENSE /tmp/pkg/
+          cd /tmp/pkg
+          # Already built: drop the build hook so installers don't try to rebuild.
+          node -e 'const f="package.json",p=require("/tmp/pkg/"+f);delete p.scripts;require("fs").writeFileSync("/tmp/pkg/"+f,JSON.stringify(p,null,2)+"\n")'
+          git init -q -b zod-v4-dist
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "dist of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" zod-v4-dist
