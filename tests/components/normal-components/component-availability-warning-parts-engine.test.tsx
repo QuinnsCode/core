@@ -3,7 +3,7 @@ import { supplierProps } from "@tscircuit/props"
 import { getTestFixture } from "tests/fixtures/get-test-fixture"
 
 const supplierNames =
-  supplierProps.shape.supplierPartNumbers.unwrap().keySchema.options
+  supplierProps.shape.supplierPartNumbers.unwrap().keyType.options
 const automaticPartNumbers = Object.fromEntries(
   supplierNames.map((supplierName) => [supplierName, ["AUTOMATIC-PART"]]),
 )

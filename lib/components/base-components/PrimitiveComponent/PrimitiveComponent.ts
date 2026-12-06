@@ -46,7 +46,7 @@ import {
   rotate,
   translate,
 } from "transformation-matrix"
-import type { Primitive, ZodType } from "zod"
+import type { ZodType } from "zod"
 import { z } from "zod"
 import {
   cssSelectPrimitiveComponentAdapter,
@@ -215,7 +215,7 @@ export abstract class PrimitiveComponent<
     super(props)
     this.children = []
     this.childrenPendingRemoval = []
-    this.props = props ?? {}
+    this.props = props ?? ({} as z.input<ZodProps>)
     this.externallyAddedAliases = []
     const zodProps = getConstructionPropsSchema(this.config.zodProps)
     const parsePropsResult = zodProps.safeParse(props ?? {})
@@ -236,10 +236,10 @@ export abstract class PrimitiveComponent<
       ...props,
     }) as z.infer<ZodProps>
     const oldProps = this.props
-    this.props = newProps
+    this.props = newProps as z.input<ZodProps>
     this._parsedProps = this.config.zodProps.parse(props) as z.infer<ZodProps>
     this.onPropsChange({
-      oldProps,
+      oldProps: oldProps as z.infer<ZodProps>,
       newProps,
       changedProps: Object.keys(props),
     })
